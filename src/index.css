@@ -1,0 +1,137 @@
+/* Archivo de estilos globales para la aplicación.  
+   Contiene importación de Tailwind, variables CSS personalizadas,  
+   capas base y utilidades específicas del tema 'cyber'. */
+
+@import "tailwindcss";
+
+/* Definición del tema para Tailwind v4.
+   Aquí se declaran variables que Tailwind usa para generar
+   clases como bg-*, text-*, border-* automáticamente. */
+@theme {
+  /* Colores personalizados usados en el proyecto. */
+  --color-cyber-black: #0f0f0f;
+  --color-cyber-dark: #1a1a1a;
+  --color-cyber-purple: #7f00ff;
+  --color-cyber-neon: #a855f7;
+  
+  /* Fuente principal de la aplicación. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Variables de CSS estándar definidas en :root para que estén
+   disponibles en todo el documento, incluso fuera de Tailwind.
+   Incluye un color de resplandor adicional para efectos neón. */
+:root {
+  --color-cyber-black: #0f0f0f;
+  --color-cyber-dark: #1a1a1a;
+  --color-cyber-purple: #7f00ff;
+  --color-cyber-neon: #a855f7;
+  --color-cyber-glow: rgba(127, 0, 255, 0.5);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Capa base de Tailwind: estilos que aplican a elementos HTML
+   por defecto. Se usa para configurar el fondo, color de texto,
+   fuentes y scroll global. */
+@layer base {
+  body {
+    background-color: var(--color-cyber-black); /* Fondo oscuro */
+    color: white; /* Texto blanco */
+    font-family: var(--font-sans); /* fuente definida arriba */
+    overflow-x: hidden; /* evita scroll horizontal */
+  }
+  
+  /* Estilo para la selección de texto (cuando el usuario arrastra).
+     Se cambia el fondo y el color del texto seleccionado. */
+  body ::selection {
+    background-color: rgba(127, 0, 255, 0.3);
+    color: var(--color-cyber-neon);
+  }
+
+  /* Personalización de la barra de desplazamiento del navegador
+     usando pseudoelementos de WebKit. */
+  ::-webkit-scrollbar {
+    width: 8px; /* ancho de la barra */
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-cyber-black); /* fondo del track */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(127, 0, 255, 0.5); /* color del pulgar */
+    border-radius: 9999px; /* bordes redondeados completos */
+  }
+  
+  /* Cambia el color del thumb al pasar el ratón */
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-cyber-purple);
+  }
+}
+
+/* Capa de utilidades personalizada donde definimos clases
+   extra que complementan a las que genera Tailwind. */
+@layer utilities {
+  /* Colores de fondo "cyber" definidos manualmente. Aunque Tailwind
+     debería generar estos basados en @theme, los repetimos como
+     respaldo y para poder usarlos en selectores CSS puros. */
+  .bg-cyber-black {
+    background-color: rgb(15 15 15);
+  }
+  
+  .bg-cyber-dark {
+    background-color: rgb(26 26 26);
+  }
+  
+  .bg-cyber-purple {
+    background-color: rgb(127 0 255);
+  }
+  
+  /* Clases de texto y borde con colores neón */
+  .text-cyber-neon {
+    color: rgb(168 85 247);
+  }
+  
+  .text-cyber-purple {
+    color: rgb(127 0 255);
+  }
+  
+  .border-cyber-purple {
+    border-color: rgb(127 0 255);
+  }
+  
+  /* Utilidades para gradientes con colores definidos anteriormente */
+  .from-cyber-purple {
+    --tw-gradient-from: rgb(127 0 255);
+  }
+  
+  .to-cyber-neon {
+    --tw-gradient-to: rgb(168 85 247);
+  }
+  
+  /* Clase para borde con efecto neón (sombra interior/exterior) */
+  .neon-border {
+    box-shadow: 0 0 10px var(--color-cyber-glow), inset 0 0 5px var(--color-cyber-glow);
+    border: 1px solid var(--color-cyber-purple);
+  }
+  
+  /* Texto con efecto de brillo neón usando sombra de texto */
+  .neon-text {
+    text-shadow: 0 0 10px var(--color-cyber-glow);
+  }
+
+  /* Fondo semitransparente y efecto de desenfoque para navbars */
+  .glass-nav {
+    background-color: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Patrón de cuadrícula sutil para fondos */
+  .cyber-grid {
+    background-image: linear-gradient(to right, rgba(127, 0, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(127, 0, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
