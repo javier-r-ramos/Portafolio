@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 // Secciones principales de la página, organizadas verticalmente.
 import Hero from './sections/Hero';
 import About from './sections/About';
+import Experience from './sections/Experience';
 import TechStack from './sections/TechStack';
 import Projects from './sections/Projects';
 import Contact from './sections/Contact';
@@ -29,6 +30,7 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Experience />
         <TechStack />
         <Projects />
         <Contact />
