@@ -4,63 +4,64 @@
 import React from 'react';
 import { motion } from 'motion/react';
 // Importación de íconos de la biblioteca react-icons para cada tecnología.
-import { 
-  SiPython,
-  SiJavascript, 
-  SiReact, 
-  SiHtml5,  
-  SiPostgresql, 
-  SiGit, 
-  SiTypescript
+import {
+  SiPython, SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiAngular, SiHtml5, SiTailwindcss,
+  SiPhp, SiLaravel, SiNodedotjs, SiExpress, SiSpringboot,
+  SiPostgresql, SiMysql, SiMongodb, SiSupabase, SiPrisma, SiGit, SiGithub,
 } from 'react-icons/si';
 
+// Tecnologías agrupadas por capa.
+const groups = [
+  { title: 'Frontend', techs: [
+    ['React', SiReact, '#61dafb'], ['Angular', SiAngular, '#e23237'], ['Next.js', SiNextdotjs, '#ffffff'],
+    ['JavaScript', SiJavascript, '#f7df1e'], ['TypeScript', SiTypescript, '#3178c6'], ['HTML5', SiHtml5, '#e34f26'], ['Tailwind', SiTailwindcss, '#38bdf8'] ] },
+  { title: 'Backend', techs: [
+    ['PHP', SiPhp, '#8892be'], ['Laravel', SiLaravel, '#ff2d20'], ['Node.js', SiNodedotjs, '#5fa04e'],
+    ['Express', SiExpress, '#ffffff'], ['Python', SiPython, '#4b8bbe'], ['Spring Boot (básico)', SiSpringboot, '#6db33f'] ] },
+  { title: 'Bases de datos', techs: [
+    ['PostgreSQL', SiPostgresql, '#6f9fd8'], ['MySQL', SiMysql, '#5d9fc2'], ['MongoDB (NoSQL)', SiMongodb, '#47a248'],
+    ['Supabase', SiSupabase, '#3ecf8e'], ['Prisma', SiPrisma, '#ffffff'] ] },
+  { title: 'Herramientas y prácticas', techs: [ ['Git', SiGit, '#f05032'], ['GitHub', SiGithub, '#ffffff'] ],
+    extra: ['APIs REST', 'Microservicios', 'ETL', 'Modelado de datos', 'POO', 'Scrum', 'Kanban'] },
+];
 
 const TechStack = () => {
-  // Lista de tecnologías con nombre, componente de ícono y color representativo.
-  const techs = [
-    { name: 'Python', icon: SiPython, color: '#3776ab' },
-    { name: 'JavaScript', icon: SiJavascript, color: '#f7df1e' },
-    { name: 'React', icon: SiReact, color: '#61dafb' },
-    { name: 'HTML5', icon: SiHtml5, color: '#e34f26' },
-    { name: 'SQL', icon: SiPostgresql, color: '#336791' },
-    { name: 'Git', icon: SiGit, color: '#f05032' },
-    { name: 'Typescript', icon: SiTypescript, color: '#3178c6' },
-  ];
-
   return (
-    // Sección envolvente con padding y overflow oculto para animaciones.
     <section id="tech" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Encabezado de la sección */}
         <div className="text-center mb-16">
           <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-4">Stack Tecnológico</h2>
           <div className="w-24 h-1 bg-cyber-purple mx-auto"></div>
         </div>
 
-        {/* Grid responsivo que adapta el número de columnas según el ancho. */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {techs.map((tech, index) => (
-            <motion.div
-              key={tech.name}
-              // Animación inicial al aparecer en el viewport.
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              // Efecto hover: se eleva, cambia borde y agrega sombra de color.
-              whileHover={{ 
-                y: -10,
-                borderColor: tech.color,
-                boxShadow: `0 0 20px ${tech.color}33`
-              }}
-              className="p-8 bg-cyber-dark border border-white/5 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all duration-300 group"
-            >
-              {/* Ícono dinámico basado en el objeto tech */}
-              <tech.icon size={48} className="text-white/40 group-hover:text-white transition-colors duration-300" style={{ color: tech.color }} />
-              <span className="text-sm font-mono text-white/60 group-hover:text-white uppercase tracking-widest">
-                {tech.name}
-              </span>
-            </motion.div>
+        <div className="space-y-12">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h3 className="font-mono text-cyber-neon uppercase tracking-widest text-sm mb-4">/ {group.title}</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+                {group.techs.map(([name, Icon, color], index) => (
+                  <motion.div
+                    key={name}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.05 }}
+                    whileHover={{ y: -6, borderColor: color, boxShadow: `0 0 20px ${color}33` }}
+                    className="p-5 bg-cyber-dark border border-white/5 rounded-2xl flex flex-col items-center gap-3 text-center"
+                  >
+                    <Icon size={36} style={{ color }} />
+                    <span className="text-xs font-mono text-white/70 uppercase tracking-wider">{name}</span>
+                  </motion.div>
+                ))}
+              </div>
+              {group.extra && (
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {group.extra.map((item) => (
+                    <span key={item} className="text-xs font-mono px-3 py-2 bg-cyber-purple/10 text-cyber-neon border border-cyber-purple/30 rounded uppercase">{item}</span>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </div>
       </div>

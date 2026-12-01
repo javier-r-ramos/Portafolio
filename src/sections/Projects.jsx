@@ -6,7 +6,7 @@ import { motion } from 'motion/react';
 // Arreglo de proyectos definido en src/data/projects.js
 import { projects } from '../data/projects';
 // Íconos para enlaces a GitHub y vista previa externa.
-import { Github, ExternalLink } from 'lucide-react';
+import { Github, ExternalLink, FolderCode } from 'lucide-react';
 
 const Projects = () => {
   return (
@@ -15,7 +15,7 @@ const Projects = () => {
         {/* Encabezado con título y subtítulo */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <div>
-            <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-2">Proyectos Personales</h2>
+            <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-2">Proyectos</h2>
             <p className="text-white/50 font-mono">/ Explorando la frontera digital</p>
           </div>
           {/* Línea divisoria visible en pantallas medianas hacia arriba */}
@@ -34,15 +34,24 @@ const Projects = () => {
               transition={{ delay: index * 0.1 }}
               className="group relative bg-cyber-dark rounded-3xl overflow-hidden border border-white/5 hover:border-cyber-purple/50 transition-all duration-500"
             >
-              {/* Imagen del proyecto con overlay y efecto de zoom al hover */}
+              {/* Imagen del proyecto; si no hay captura, se muestra una portada con su nombre */}
               <div className="aspect-video overflow-hidden relative">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-cyber-black/40 group-hover:bg-cyber-black/20 transition-colors"></div>
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                ) : (
+                  <div className="w-full h-full cyber-grid bg-gradient-to-br from-cyber-purple/30 to-cyber-black flex flex-col items-center justify-center gap-4 px-6 text-center">
+                    <FolderCode size={44} className="text-cyber-neon" />
+                    <span className="font-mono text-white/80 uppercase tracking-widest">{project.title}</span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-cyber-black/20 group-hover:bg-transparent transition-colors"></div>
+                <span className="absolute top-4 left-4 text-[11px] font-mono px-3 py-1 rounded-full bg-cyber-black/85 border border-cyber-neon/50 text-cyber-neon uppercase">
+                  {project.status}
+                </span>
               </div>
 
               {/* Contenido textual dentro de la tarjeta */}
@@ -59,28 +68,25 @@ const Projects = () => {
                   {project.title}
                 </h3>
                 
-                <p className="text-white/60 mb-8 line-clamp-2">
+                <p className="text-xs font-mono text-white/40 uppercase tracking-widest mb-3">{project.context}</p>
+                <p className="text-white/60 mb-8">
                   {project.description}
                 </p>
 
                 {/* Botones de GitHub y demo en vivo */}
                 <div className="flex items-center gap-6">
-                  <a 
-                    href={project.github} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-bold text-white/80 hover:text-white transition-colors"
-                  >
-                    <Github size={18} /> GITHUB
-                  </a>
-                  <a 
-                    href={project.demo} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-bold text-cyber-neon hover:neon-text transition-colors"
-                  >
-                    <ExternalLink size={18} /> LIVE DEMO
-                  </a>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-sm font-bold text-white/80 hover:text-white transition-colors">
+                      <Github size={18} /> GITHUB
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-sm font-bold text-cyber-neon hover:neon-text transition-colors">
+                      <ExternalLink size={18} /> VER DEMO
+                    </a>
+                  )}
                 </div>
               </div>
               

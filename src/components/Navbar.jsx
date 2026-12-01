@@ -18,7 +18,7 @@ const Navbar = () => {
       setScrolled(window.scrollY > 50);
       
       // Detectar sección activa basándose en su rectángulo
-      const sections = ['home', 'about', 'tech', 'projects', 'contact'];
+      const sections = ['home', 'about', 'experience', 'tech', 'projects', 'contact'];
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -39,6 +39,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Inicio', href: '#home', id: 'home' },
     { name: 'Sobre Mí', href: '#about', id: 'about' },
+    { name: 'Experiencia', href: '#experience', id: 'experience' },
     { name: 'Tecnologías', href: '#tech', id: 'tech' },
     { name: 'Proyectos', href: '#projects', id: 'projects' },
     { name: 'Contacto', href: '#contact', id: 'contact' },
@@ -58,7 +59,7 @@ const Navbar = () => {
         </motion.div>
 
         {/* Navegación para escritorio */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -71,7 +72,7 @@ const Navbar = () => {
         </div>
 
         {/* Botón para alternar menú móvil */}
-        <button className="md:hidden text-white" onClick={() => setIsOpen(!isOpen)}>
+        <button className="lg:hidden text-white" aria-label="Menú" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X /> : <Menu />}
         </button>
       </div>
@@ -81,7 +82,7 @@ const Navbar = () => {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden absolute top-full left-0 w-full bg-cyber-dark border-b border-cyber-purple/30 p-6 flex flex-col gap-4"
+          className="lg:hidden absolute top-full left-0 w-full bg-cyber-dark border-b border-cyber-purple/30 p-6 flex flex-col gap-4"
         >
           {navLinks.map((link) => (
             <a

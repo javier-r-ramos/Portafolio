@@ -1,7 +1,7 @@
 // Pie de página global con identidad, derechos reservados y enlaces sociales.
 
 import React from 'react';
-import { Github, Linkedin, Twitter, Terminal } from 'lucide-react';
+import { Github, Linkedin, Terminal } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -26,9 +26,6 @@ const Footer = () => {
             </a>
             <a href="https://github.com/javier-r-ramos" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-cyber-neon transition-colors" aria-label="GitHub">
               <Github size={20} />
-            </a>
-            <a href="https://twitter.com/tu-usuario" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-cyber-neon transition-colors" aria-label="Twitter">
-              <Twitter size={20} />
             </a>
           </div>
         </div>

@@ -112,7 +112,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-6">Contactame a través de</h2>
+            <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-6">Contáctame a través de</h2>
             <p className="text-white/60 mb-12 text-lg">
               ¿Tienes un proyecto en mente o quieres discutir una oportunidad laboral? Mi terminal está siempre abierta para nuevas conexiones.
             </p>

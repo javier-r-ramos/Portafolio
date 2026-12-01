@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { User, Shield, Database, Code, Zap } from 'lucide-react';
+import { User, Shield, Database, Code, Zap, Server } from 'lucide-react';
 import photo from '../image/javi.dev.png';
 const About = () => {
   return (
@@ -24,24 +24,27 @@ const About = () => {
               <h2 className="text-3xl font-bold text-white uppercase tracking-tighter">Sobre Mí</h2>
             </div>
             
+            <p className="text-lg text-white/70 leading-relaxed mb-6">
+              Soy desarrollador Full Stack Junior en Sian Exus, donde construyo funcionalidades backend con PHP y Laravel sobre microservicios, integro APIs y apoyo la implementación de React en el frontend.
+            </p>
             <p className="text-lg text-white/70 leading-relaxed mb-8">
-            Soy desarrollador enfocado en construir soluciones tecnológicas sólidas, seguras y bien estructuradas. Para mí, programar no es solo escribir código, sino comprender los sistemas desde su base, diseñarlos con criterio y desarrollarlos con disciplina. Me interesa la arquitectura, la escalabilidad y la seguridad como parte esencial del proceso, no como un complemento. </p>
-            
-            <p className="text-lg text-white/70 leading-relaxed mb-8">
-            He construido mi camino a través del aprendizaje constante y el desafío personal, enfrentando cada reto técnico como una oportunidad de crecimiento. Desarrollo con intención, buscando crear soluciones limpias, organizadas y preparadas para evolucionar, porque creo que la verdadera calidad está en lo que se construye pensando a largo plazo.            </p>
+              Me interesa comprender los sistemas desde su base, diseñarlos con criterio y usar el software y los datos para mejorar procesos, cuidando la seguridad como parte del trabajo.
+            </p>
 
             {/* Cuadros adicionales con habilidades concretas */}
-            <div className="grid grid-cols-2 gap-6">
-              <div className="p-4 rounded-lg bg-cyber-black border border-white/5">
-                <Database className="text-cyber-neon mb-2" size={20} />
-                <h4 className="text-white font-bold mb-1">Bases de Datos</h4>
-                <p className="text-xs text-white/50">Gestión segura de bases de datos y control de integridad.</p>
-              </div>
-              <div className="p-4 rounded-lg bg-cyber-black border border-white/5">
-                <Code className="text-cyber-neon mb-2" size={20} />
-                <h4 className="text-white font-bold mb-1">Desarrollo</h4>
-                <p className="text-xs text-white/50">Código eficiente y mantenible.</p>
-              </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {[
+                [Server, 'Backend', 'APIs REST y microservicios con PHP, Laravel y Node.js.'],
+                [Code, 'Frontend', 'Interfaces con React, Angular y Next.js.'],
+                [Database, 'Bases de datos', 'Modelado relacional y NoSQL.'],
+                [Shield, 'Datos y seguridad', 'ETL, ingeniería de datos y fundamentos de ciberseguridad.'],
+              ].map(([Icon, title, text]) => (
+                <div key={title} className="p-4 rounded-lg bg-cyber-black border border-white/5">
+                  <Icon className="text-cyber-neon mb-2" size={20} />
+                  <h4 className="text-white font-bold mb-1">{title}</h4>
+                  <p className="text-xs text-white/50">{text}</p>
+                </div>
+              ))}
             </div>
           </motion.div>
 
